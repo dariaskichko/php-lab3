@@ -2,54 +2,50 @@
 require 'vendor/autoload.php';
 
 use App\MagicClass;
+use App\Point;
+use App\Vector;
 
 echo "<h3>Демонстрация магических методов</h3>";
 
-// 1. __construct
 $obj = new MagicClass();
-
-// 2. __set и __get
 $obj->name = "PHP";
 echo "Получено свойство: " . $obj->name . "<br>\n";
-
-// 3. __isset и __unset
 var_dump(isset($obj->name));
 unset($obj->name);
-
-// 4. __call
 $obj->nonExistentMethod();
-
-// 5. __callStatic
 MagicClass::nonExistentStaticMethod();
-
-// 6. __toString
 echo $obj . "<br>\n";
-
-// 7. __invoke
 $obj("тестовый аргумент");
-
-// 8. __clone
 $clone = clone $obj;
-
-// 9. __sleep и __wakeup
 $serialized = serialize($obj);
 $unserialized = unserialize($serialized);
-
-// 10. __set_state
 $exported = var_export($obj, true);
 eval('$restored = ' . $exported . ';');
-
-// 11. __debugInfo
 var_dump($obj);
 
-echo "<br><b>Пояснения:</b><br>";
-echo "• __construct / __destruct — при создании и удалении объекта.<br>";
-echo "• __call / __callStatic — при вызове несуществующего метода.<br>";
-echo "• __get / __set / __isset / __unset — при работе с недоступными свойствами.<br>";
-echo "• __toString — при приведении объекта к строке.<br>";
-echo "• __invoke — при вызове объекта как функции.<br>";
-echo "• __clone — при клонировании.<br>";
-echo "• __sleep / __wakeup — при сериализации/десериализации.<br>";
-echo "• __set_state — при восстановлении через var_export/eval.<br>";
-echo "• __debugInfo — при отладочном выводе var_dump.<br>";
-// __destruct вызовется автоматически в конце скрипта
+echo "<hr><h3>Геометрия в ООП</h3>";
+
+$T1 = new Point(2, 3);
+echo "Точка T1: ({$T1->x}, {$T1->y})<br>\n";
+
+$V1 = new Vector(3, 4);
+echo "Вектор V1: ({$V1->x}, {$V1->y})<br>\n";
+
+$V2 = new Vector(0, 0);
+echo "Вектор V2: ({$V2->x}, {$V2->y})<br>\n";
+
+$V3 = new Vector(-$V1->y, $V1->x);
+echo "Вектор V3 (перпендикулярен V1): ({$V3->x}, {$V3->y})<br>\n";
+
+echo "<br><b>Длины векторов:</b><br>\n";
+echo "Длина V1 = " . $V1->length() . "<br>\n";
+echo "Длина V2 = " . $V2->length() . "<br>\n";
+echo "Длина V3 = " . $V3->length() . "<br>\n";
+
+echo "Вектор V2 нулевой? " . ($V2->isZero() ? "Да" : "Нет") . "<br>\n";
+
+echo "Векторы V1 и V3 перпендикулярны? "
+    . ($V1->isPerpendicularTo($V3) ? "Да" : "Нет") . "<br>\n";
+
+$T1->move($V1->x, $V1->y);
+echo "Точка T1 после переноса на вектор V1: ({$T1->x}, {$T1->y})<br>\n";
